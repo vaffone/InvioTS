@@ -7,3 +7,4 @@ ricevute/
 *.xml
 *.exe
 utenze-test/
+!sitemap.xml
