@@ -1,5 +1,827 @@
 <!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><title>InvioTS · Invio Tessera Sanitaria</title>
-<meta http-equiv="refresh" content="0; url=Invio%20Tessera%20Sanitaria.html">
-<link rel="canonical" href="Invio%20Tessera%20Sanitaria.html"></head>
-<body><p><a href="Invio%20Tessera%20Sanitaria.html">Apri Invio Tessera Sanitaria</a></p></body></html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InvioTS · Invio spese sanitarie al Sistema TS per il 730 precompilato</title>
+<meta name="description" content="Invia le spese sanitarie al Sistema Tessera Sanitaria per il 730 precompilato partendo dalle fatture elettroniche: importa XML e P7M, controlla gli errori, crea il file e invialo. Gratuito, per professionisti sanitari, i dati restano sul tuo computer.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://vaffone.github.io/InvioTS/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="InvioTS">
+<meta property="og:title" content="InvioTS · Invio spese sanitarie al Sistema TS per il 730 precompilato">
+<meta property="og:description" content="Dalle fatture elettroniche all'invio al Sistema Tessera Sanitaria: importa, correggi gli errori, invia. Gratuito e non ufficiale.">
+<meta property="og:url" content="https://vaffone.github.io/InvioTS/">
+<meta property="og:image" content="https://vaffone.github.io/InvioTS/icona-ts.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"InvioTS - Invio Tessera Sanitaria","alternateName":"Invio Tessera Sanitaria","description":"Programma gratuito e non ufficiale per inviare al Sistema Tessera Sanitaria le spese sanitarie per il 730 precompilato, partendo dalle fatture elettroniche FatturaPA.","applicationCategory":"BusinessApplication","operatingSystem":"Windows, Web","inLanguage":"it","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://vaffone.github.io/InvioTS/","downloadUrl":"https://github.com/vaffone/InvioTS/releases/latest","license":"https://opensource.org/licenses/MIT"}</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYzIxODViIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGQ3NjgwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHg9IjAuNSIgeT0iMC41IiB3aWR0aD0iMzEiIGhlaWdodD0iMzEiIHJ4PSI3IiBmaWxsPSJ1cmwoI2JnKSIvPgo8cmVjdCB4PSI0IiB5PSI4IiB3aWR0aD0iMjQiIGhlaWdodD0iMTciIHJ4PSIzIiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNCIgeT0iOCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjMGQ3NjgwIi8+CjxwYXRoIGQ9Ik0xMCAxNGgzdjNoM3YzaC0zdjNoLTN2LTNIN3YtM2gzeiIgZmlsbD0iI2MyMTg1YiIvPjxyZWN0IHg9IjE4IiB5PSIxNiIgd2lkdGg9IjciIGhlaWdodD0iMiIgcng9IjEiIGZpbGw9IiNlM2I5YWUiLz48cmVjdCB4PSIxOCIgeT0iMjAiIHdpZHRoPSI1IiBoZWlnaHQ9IjIiIHJ4PSIxIiBmaWxsPSIjZTNiOWFlIi8+PC9zdmc+">
+<meta name="claude:search" content="Strumento per sviluppatori che compone, valida e impacchetta i file XML delle spese sanitarie per il 730 precompilato secondo lo schema 730_precompilata.xsd. Si carica uno zip di fatture elettroniche FatturaPA, anche firmate p7m, oppure si compilano a mano proprietario, documenti fiscali e voci di spesa; la pagina controlla le regole, cifra i codici fiscali con RSA nel browser e produce XML, zip e busta SOAP inviaFileMtom. Ricorda un editor di tracciati con anteprima e validatore.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff7f4,#271d19);--ink:light-dark(#1a1817,#f3e9e4);--mute:light-dark(#5e5450,#b9aaa3);--line:light-dark(#efc9bf,#3d2f29);--teal:light-dark(#0d7680,#3fb3bd);--claret:light-dark(#990f3d,#ff7aa2);--ok:light-dark(#0d7680,#5cc8a8);--field:light-dark(#ffffff,#15100e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--ink);color:var(--bg)}
+header .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+h1{font-weight:800;font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0}
+header p{margin:8px 0 0;max-width:62ch;opacity:.85}
+.cert{border:2px solid var(--claret);border-radius:10px;padding:10px 14px;max-width:340px;font-size:14px;background:color-mix(in srgb,var(--claret) 14%,transparent)}
+.cert b{display:block;font-size:28px;line-height:1.1;color:var(--claret)}
+:root:not([data-theme=dark]) header .cert b{color:#ff9ab8}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) header .cert b{color:#ffb3c8}}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:22px;line-height:1.2;margin:0 0 12px;font-weight:800}
+h3{font-size:17px;margin:0;font-weight:800}
+section.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:20px}
+label{display:block;font-size:13px;color:var(--mute);font-weight:600}
+input,select,textarea{display:block;width:100%;font:16px "Libre Franklin",system-ui,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;margin-top:3px}
+input[aria-invalid=true],select[aria-invalid=true]{border-color:var(--claret);box-shadow:0 0 0 1px var(--claret)}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px 12px;margin-bottom:10px}
+button{font:600 15px "Libre Franklin",system-ui,sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer}
+button.solid{background:var(--teal);color:var(--card);border-color:var(--teal)}
+button.del{border-color:var(--line);color:var(--mute)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.logo{display:block;width:72px;height:72px;margin:0 0 14px}
+.kicker{margin:0 0 6px!important;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.7!important}
+h1 span{display:inline-block;background:linear-gradient(90deg,#ff9ab8,#5cc8a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme=dark] h1 span{background:linear-gradient(90deg,#990f3d,#0d7680);-webkit-background-clip:text;background-clip:text}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) h1 span{background:linear-gradient(90deg,#990f3d,#0d7680);-webkit-background-clip:text;background-clip:text}}
+ol.steps{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;padding:0;margin:16px 0 0;font-size:15px;font-weight:600}
+ol.steps li{display:flex;align-items:center;gap:8px}
+ol.steps b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg);color:var(--ink);font-size:14px}
+.unoff{font-size:12px!important;opacity:.6!important;margin-top:14px!important}
+section.send{border:2px solid var(--claret)}
+label.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink);font-weight:600;margin:6px 0 12px;cursor:pointer}
+label.chk input{width:22px;height:22px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--claret)}
+button.big{font-size:17px;padding:10px 22px;min-height:50px;background:var(--claret);border-color:var(--claret)}
+.slog{margin-top:10px;font-size:14px}
+.slog p{margin:4px 0;padding:6px 10px;border-radius:6px;background:var(--field);border:1px solid var(--line)}
+.slog p.ok{border-color:var(--ok);color:var(--ok);font-weight:600}
+.slog p.ko{border-color:var(--claret);color:var(--claret);font-weight:600}
+.slog a{color:inherit;font-weight:700}
+.startbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:18px}
+.startbar span{font-size:14px;opacity:.85;max-width:44ch}
+button.reset{background:var(--bg);color:var(--claret);border:2px solid var(--bg);font-size:17px;font-weight:800;padding:10px 20px;min-height:48px}
+button.reset:hover{background:var(--card)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.doc{border-top:2px solid var(--ink);padding-top:14px;margin-top:18px}
+.doc:first-child{margin-top:0}
+.dochead{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px}
+.voce{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr) auto;gap:8px;align-items:end;padding:8px 0;border-top:1px dashed var(--line)}
+@media(max-width:640px){.voce{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--teal);color:var(--card)}
+.tag.r{background:var(--claret)}
+.hint{font-size:13px;color:var(--mute);margin:4px 0 0}
+.status{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.status b{font-size:44px;line-height:1;font-weight:800}
+.status .good{color:var(--ok)}.status .bad{color:var(--claret)}
+ul.issues{list-style:none;margin:10px 0 0;padding:0;max-height:300px;overflow:auto}
+ul.issues li{padding:7px 0;border-top:1px solid var(--line);font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:8px}
+ul.issues li i{font-style:normal;font-weight:800;color:var(--claret)}
+ul.issues li.w i{color:var(--mute)}
+ul.issues button{min-height:0;padding:0;border:0;color:inherit;text-align:left;font:inherit;background:none;text-decoration:underline dotted}
+.bars div{display:grid;grid-template-columns:3.2em minmax(0,1fr) 6.5em;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.bars span.f{height:14px;background:var(--teal);border-radius:3px}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.total{font-size:36px;font-weight:800;line-height:1.1}
+.tabs{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+pre{overflow:auto;max-height:460px;margin:0;padding:12px;background:var(--field);border:1px solid var(--line);border-radius:8px;font:13px/1.5 ui-monospace,Consolas,monospace;white-space:pre}
+.seg{display:flex;gap:0;border:1px solid var(--teal);border-radius:8px;overflow:hidden;width:max-content;max-width:100%}
+.seg button{border:0;border-radius:0}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--card)}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.note{font-size:13px;color:var(--mute)}
+.fe{border:2px solid var(--teal)}
+.drop{border:2px dashed var(--teal);border-radius:10px;padding:18px;display:grid;gap:8px;justify-items:start;background:color-mix(in srgb,var(--teal) 6%,transparent)}
+.drop.over{background:color-mix(in srgb,var(--teal) 18%,transparent)}
+.drop span{font-weight:600;color:var(--teal)}
+.rep{margin-top:12px}
+.rep .sum{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline}
+.rep .sum b{font-size:32px;line-height:1;font-weight:800}
+.rep table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.rep td,.rep th{text-align:left;padding:6px 8px 6px 0;border-top:1px solid var(--line);vertical-align:top}
+.rep th{font-size:13px;color:var(--mute)}
+.rep .ko{color:var(--claret);font-weight:600}
+.rep .scroll{max-height:320px;overflow:auto}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+ <div>
+  <img class="logo" alt="" width="72" height="72" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2MyMTg1YiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwZDc2ODAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImNhcmQiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZTNkYyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InNoIiB4PSItMjAlIiB5PSItMjAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIxNDAlIj4KICAgICAgPGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjYiIHN0ZERldmlhdGlvbj0iNyIgZmxvb2QtY29sb3I9IiMxYTE4MTciIGZsb29kLW9wYWNpdHk9Ii4zNSIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiByeD0iNTYiIGZpbGw9InVybCgjYmcpIi8+CiAgPCEtLSB0ZXNzZXJhIC0tPgogIDxnIGZpbHRlcj0idXJsKCNzaCkiIHRyYW5zZm9ybT0icm90YXRlKC04IDEyOCAxMzIpIj4KICAgIDxyZWN0IHg9IjM0IiB5PSI3MCIgd2lkdGg9IjE3NiIgaGVpZ2h0PSIxMTQiIHJ4PSIxNiIgZmlsbD0idXJsKCNjYXJkKSIvPgogICAgPHJlY3QgeD0iMzQiIHk9IjcwIiB3aWR0aD0iMTc2IiBoZWlnaHQ9IjI2IiByeD0iMTYiIGZpbGw9IiMwZDc2ODAiLz4KICAgIDxyZWN0IHg9IjM0IiB5PSI4NCIgd2lkdGg9IjE3NiIgaGVpZ2h0PSIxMiIgZmlsbD0iIzBkNzY4MCIvPgogICAgPCEtLSBjcm9jZSAtLT4KICAgIDxwYXRoIGQ9Ik03OCAxMTBoMjB2MjBoMjB2MjBoLTIwdjIwSDc4di0yMEg1OHYtMjBoMjB6IiBmaWxsPSIjYzIxODViIi8+CiAgICA8cmVjdCB4PSIxMzIiIHk9IjExOCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iI2UzYjlhZSIvPgogICAgPHJlY3QgeD0iMTMyIiB5PSIxMzgiIHdpZHRoPSI0NCIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiNlM2I5YWUiLz4KICAgIDxyZWN0IHg9IjEzMiIgeT0iMTU4IiB3aWR0aD0iNTIiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjZTNiOWFlIi8+CiAgPC9nPgogIDwhLS0gaW52aW8gLS0+CiAgPGNpcmNsZSBjeD0iMTkwIiBjeT0iMTkwIiByPSI0NCIgZmlsbD0iI2ZmZmZmZiIgZmlsdGVyPSJ1cmwoI3NoKSIvPgogIDxwYXRoIGQ9Ik0xNjggMTkybDQwLTIwLTEyIDQyLTEwLTE0LTE0IDEwIDQtMTZ6IiBmaWxsPSIjMGQ3NjgwIi8+CiAgPHBhdGggZD0iTTE4NiAyMDBsMjItMjgiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+">
+  <p class="kicker">Spese sanitarie per il 730 precompilato</p>
+  <h1>Invio <span>Tessera Sanitaria</span></h1>
+  <p>Dalle fatture elettroniche allo zip pronto per il Sistema TS: codici fiscali cifrati con SanitelCF, controlli sullo schema <code>730_precompilata.xsd</code> e sulle regole note. Tutto resta nel tuo browser.</p>
+  <ol class="steps"><li><b>1</b>Importa le fatture</li><li><b>2</b>Correggi fino a 0 errori</li><li><b>3</b>Scarica lo zip e invialo</li></ol>
+  <div class="startbar"><button type="button" class="reset" id="reset">↺ Ricomincia da zero</button><span>Svuota documenti, proprietario e importazioni prima di un nuovo invio. Con «Annulla» torni indietro.</span></div>
+  <p class="unoff">Strumento gratuito, indipendente e <b>non ufficiale</b>: non è un servizio del Ministero dell'Economia, di Sogei né del Sistema TS. Fornito «così com'è», senza garanzie: <b>lo usi a tuo rischio</b> e sei l'unico responsabile dei dati inviati. L'autore non risponde di errori, scarti, sanzioni o danni.</p>
+ </div>
+ <div class="cert" id="cert">Certificato SanitelCF in uso: scade il 23/01/2027<b id="certDays">–</b><span id="certMsg">Controlla su sistemats.it se c'è un kit nuovo.</span></div>
+</div></header>
+
+<main class="band"><div class="wrap grid">
+ <div>
+  <section class="box fe">
+   <h2>Importa dalle fatture elettroniche</h2>
+   <p class="hint" style="margin:0 0 10px">Carica uno zip di fatture FatturaPA (anche firmate .p7m, anche zip dentro zip) oppure i singoli XML. La pagina legge cedente, paziente, data, numero, importi per aliquota, bollo e modalità di pagamento, e crea i documenti qui sotto. Le note di credito diventano rimborsi.</p>
+   <div class="row">
+    <div><label for="fe-tipo">tipoSpesa da assegnare</label><select id="fe-tipo"></select></div>
+    <div><label for="fe-bollo">Imposta di bollo</label><select id="fe-bollo"><option value="AA">Voce separata AA</option><option value="add">Sommata alla prima voce</option><option value="skip">Non inviarla</option></select></div>
+    <div><label for="fe-mode">Documenti già presenti</label><select id="fe-mode"><option value="replace">Sostituisci i documenti</option><option value="append">Aggiungi in coda</option></select></div>
+   </div>
+   <div class="drop" id="fe-drop"><input id="fe-file" type="file" multiple accept=".zip,.xml,.p7m"><span>Trascina qui lo zip o scegli i file</span></div>
+   <div id="fe-report"></div>
+  </section>
+
+  <section class="box">
+   <div class="dochead"><h2>Invio</h2><span class="note">Dati di esempio, da sostituire</span></div>
+   <div class="row">
+    <div><label for="f-file">Nome file allegato</label><input id="f-file" data-k="file" autocomplete="off"></div>
+    <div><label>Tipo di proprietario</label><div class="seg" id="seg-tipo"><button type="button" data-tipo="prof">Professionista</button><button type="button" data-tipo="strutt">Struttura</button></div></div>
+   </div>
+   <div class="row" id="strutt-fields">
+    <div><label for="prop-reg">codiceRegione</label><input id="prop-reg" data-k="prop.reg" maxlength="3" autocomplete="off"></div>
+    <div><label for="prop-asl">codiceAsl</label><input id="prop-asl" data-k="prop.asl" maxlength="3" autocomplete="off"></div>
+    <div><label for="prop-ssa">codiceSSA</label><input id="prop-ssa" data-k="prop.ssa" maxlength="6" autocomplete="off"></div>
+   </div>
+   <div class="row">
+    <div><label for="prop-cf">cfProprietario, in chiaro o già cifrato</label><input id="prop-cf" data-k="prop.cf" autocomplete="off" spellcheck="false"></div>
+    <div><label for="pin-input">Pincode dell'inviante, solo per la busta SOAP</label><input id="pin-input" type="password" autocomplete="off" placeholder="Non viene salvato"></div>
+   </div>
+  </section>
+
+  <section class="box">
+   <div class="dochead"><h2>Documenti di spesa</h2><div class="bar"><button type="button" class="solid" id="addDoc">Aggiungi documento</button><button type="button" id="undo" disabled>Annulla</button></div></div>
+   <div id="docs"></div>
+  </section>
+
+  <section class="box">
+   <h2>Verifica un file esistente</h2>
+   <p class="hint" style="margin:0 0 8px">Incolla un XML <code>precompilata</code> o scegli un file: lo carico nel modulo e lo controllo con le stesse regole. I campi già cifrati restano come sono.</p>
+   <textarea id="importText" rows="4" spellcheck="false" placeholder="&lt;precompilata&gt;…"></textarea>
+   <div class="bar" style="margin-top:8px"><button type="button" id="importBtn">Carica XML</button><label for="importFile" style="display:inline"><input id="importFile" type="file" accept=".xml,text/xml" style="max-width:260px"></label></div>
+  </section>
+ </div>
+
+ <div>
+  <section class="box">
+   <div class="status"><b id="stErr">0</b><span id="stLabel">errori</span></div>
+   <ul class="issues" id="issues"></ul>
+  </section>
+
+  <section class="box">
+   <h2>Riepilogo</h2>
+   <div class="total" id="total">€ 0,00</div>
+   <p class="hint" id="totNote"></p>
+   <div class="bars" id="bars"></div>
+  </section>
+
+  <section class="box send" id="sendBox">
+   <h2>Invia al Sistema TS</h2>
+   <div id="sendOff"><p class="hint" style="margin:0">Per inviare da questa pagina aprila con <b>InvioTS.exe</b>: il browser da solo non può collegarsi al Sistema TS. In alternativa scarica lo zip qui sotto e usa <b>Invia al Sistema TS.bat</b>.</p></div>
+   <div id="sendOn" hidden>
+    <div class="row">
+     <div><label for="s-cf">Codice fiscale (utente Sistema TS)</label><input id="s-cf" autocomplete="username" spellcheck="false" maxlength="16"></div>
+     <div><label for="s-amb">Ambiente</label><select id="s-amb"><option value="Produzione">Produzione · invio reale</option><option value="Test">Test · utenze del kit</option></select></div>
+    </div>
+    <div class="row">
+     <div><label for="s-pw">Password</label><input id="s-pw" type="password" autocomplete="current-password"></div>
+     <div><label for="s-pin">Pincode</label><input id="s-pin" type="password" autocomplete="off"></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="s-ok"><span id="s-oklabel">Confermo l'invio</span></label>
+    <p class="hint" style="margin-top:-4px">Inviando confermi di aver controllato i dati e accetti che il programma è fornito senza garanzie, a tuo rischio.</p>
+    <div class="bar"><button type="button" class="solid big" id="s-go">Invia al Sistema TS</button></div>
+    <p class="hint">Password e pincode non vengono salvati: servono solo per questo invio. La ricevuta viene salvata anche nella cartella <code>ricevute</code>.</p>
+    <div id="s-log" class="slog" aria-live="polite"></div>
+    <details><summary>Controlla l'esito di un invio fatto prima</summary>
+     <div class="row"><div><label for="s-prot">Numero di protocollo</label><input id="s-prot" inputmode="numeric" autocomplete="off"></div></div>
+     <button type="button" id="s-chk">Controlla esito</button>
+    </details>
+   </div>
+  </section>
+
+  <section class="box">
+   <div class="tabs"><button type="button" data-tab="xml" aria-pressed="true">XML</button><button type="button" data-tab="soap" aria-pressed="false">Busta SOAP</button><button type="button" data-tab="java" aria-pressed="false">Cifratura in Java</button></div>
+   <div class="bar" style="margin-bottom:8px"><button type="button" id="copyOut">Copia</button><button type="button" class="solid" id="dlZip" hidden>Scarica .zip</button><button type="button" id="dlXml" hidden>Scarica .xml</button></div>
+   <pre id="out"></pre>
+   <p class="hint" id="outNote"></p>
+  </section>
+
+  <section class="box">
+   <details><summary>Come la pagina cifra i codici fiscali</summary>
+   <p class="hint">Cifratura RSA con padding PKCS#1 v1.5 e chiave pubblica di <code>SanitelCF.cer</code> (1024 bit, CA Agenzia delle Entrate, valido dal 23/01/2024 al 23/01/2027), poi Base64: 172 caratteri. Il padding è casuale, quindi lo stesso CF dà ogni volta un testo diverso: è normale. Un valore lungo più di 16 caratteri viene considerato già cifrato e lasciato così. Gli invii veri vanno provati prima nell'ambiente di test con le utenze del kit.</p>
+   </details>
+  </section>
+ </div>
+</div></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const MOD=BigInt('0xd41f97c749eb942c50600846f88e6f240f036018069c605634e29ab9fe07d0bd6144b3e9b6d9bfcdd95f974c61bdfaf06eb3b0986f66fa2a559406a1fcf9a6c73d1f35cd02d67d06a6997c543524999d7a76ab452b1374f597b89ae492d00c435d21128d41cb67c6da8cb57fddf889da6bc4ebdca31b0eeada9217c5bd32d1ef');
+const EXP=65537n, K=128, CERT_END=new Date(2027,0,23);
+const TIPI={TK:'Ticket',FC:'Farmaci',FV:'Farmaci veterinari',SV:'Spese veterinarie',SP:'Prestazioni sanitarie',AD:'Dispositivi medici CE',AS:'Servizi in farmacia',SR:'Specialistica e ricoveri',CT:'Cure termali',PI:'Protesica e integrativa',IC:'Chirurgia e medicina estetica',AA:'Altre spese'};
+const NO_TRACC=['TK','FC','AD','FV'];
+
+/* ---------- crittografia ---------- */
+const cache=new Map();
+function modPow(b,e,m){let r=1n;b%=m;while(e>0n){if(e&1n)r=r*b%m;e>>=1n;b=b*b%m}return r}
+function rsa(text){
+  const m=new TextEncoder().encode(text);
+  const ps=K-3-m.length, buf=new Uint8Array(K);
+  buf[1]=2;
+  const rnd=new Uint8Array(ps);
+  for(let i=0;i<ps;i++){let v=0;while(!v){crypto.getRandomValues(rnd.subarray(i,i+1));v=rnd[i]}}
+  buf.set(rnd,2);buf[2+ps]=0;buf.set(m,3+ps);
+  let x=0n;for(const b of buf)x=(x<<8n)|BigInt(b);
+  let c=modPow(x,EXP,MOD),out=new Uint8Array(K);
+  for(let i=K-1;i>=0;i--){out[i]=Number(c&255n);c>>=8n}
+  let s='';for(const b of out)s+=String.fromCharCode(b);return btoa(s);
+}
+const isCipher=v=>v.length>16;
+function enc(v){v=(v||'').trim();if(!v)return '';if(isCipher(v))return v;v=v.toUpperCase();if(!cache.has(v))cache.set(v,rsa(v));return cache.get(v)}
+
+/* ---------- controlli formali ---------- */
+const ODD=[1,0,5,7,9,13,15,17,19,21,2,4,18,20,11,3,6,8,12,14,16,10,22,25,24,23];
+function cfOk(cf){
+  cf=cf.toUpperCase();
+  if(!/^[A-Z]{6}[0-9LMNPQRSTUV]{2}[ABCDEHLMPRST][0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{3}[A-Z]$/.test(cf))return false;
+  let s=0;
+  for(let i=0;i<15;i++){const c=cf[i],n=/\d/.test(c)?+c:c.charCodeAt(0)-65;s+=i%2===0?ODD[n]:n}
+  return String.fromCharCode(65+s%26)===cf[15];
+}
+function pivaOk(p){
+  if(!/^\d{11}$/.test(p))return false;
+  let s=0;for(let i=0;i<10;i++){let d=+p[i];if(i%2){d*=2;if(d>9)d-=9}s+=d}
+  return (10-s%10)%10===+p[10];
+}
+const dateOk=d=>/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(d)&&!isNaN(new Date(d+'T12:00'));
+
+/* ---------- stato ---------- */
+const blankVoce=()=>({tipo:'SR',flag:'',imp:'',mode:'iva',iva:'',nat:''});
+const blankId=()=>({pIva:'',dataEm:'',disp:'1',num:''});
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const blankDoc=()=>({...blankId(),dataPag:today(),dataEm:today(),ant:false,op:'I',cf:'',tracc:'SI',tipoDoc:'F',opp:'0',rimb:blankId(),voci:[blankVoce()]});
+const SAMPLE={file:'spese_2026_12.zip',tipo:'prof',prop:{cf:'BNCLRA75M41F205A',reg:'',asl:'',ssa:''},docs:[
+ {pIva:'00265910661',dataEm:'2026-12-14',disp:'1',num:'2026/0418',dataPag:'2026-12-14',ant:false,op:'I',cf:'RSSMRA80A01H501U',tracc:'SI',tipoDoc:'F',opp:'0',rimb:blankId(),voci:[{tipo:'SR',flag:'',imp:'120.00',mode:'nat',iva:'',nat:'N4'}]},
+ {pIva:'00265910661',dataEm:'2026-12-15',disp:'1',num:'2026/0419',dataPag:'2026-12-15',ant:false,op:'I',cf:'VRDGNN62T52L219W',tracc:'NO',tipoDoc:'F',opp:'0',rimb:blankId(),voci:[{tipo:'SR',flag:'2',imp:'85.50',mode:'nat',iva:'',nat:'N4'},{tipo:'AA',flag:'',imp:'2.00',mode:'nat',iva:'',nat:'N1'}]},
+ {pIva:'00265910661',dataEm:'2026-12-16',disp:'1',num:'2026/0420',dataPag:'2026-12-16',ant:false,op:'R',cf:'RSSMRA80A01H501U',tracc:'SI',tipoDoc:'F',opp:'0',rimb:{pIva:'00265910661',dataEm:'2026-12-14',disp:'1',num:'2026/0418'},voci:[{tipo:'SR',flag:'',imp:'40.00',mode:'nat',iva:'',nat:'N4'}]}
+]};
+let S=JSON.parse(JSON.stringify(SAMPLE)), hist=[], tab='xml';
+
+function get(path){return path.split('.').reduce((o,k)=>o?.[k],S)}
+function set(path,val){const ks=path.split('.'),last=ks.pop();ks.reduce((o,k)=>o[k],S)[last]=val}
+function push(){hist.push(JSON.stringify(S));if(hist.length>50)hist.shift();$('undo').disabled=false}
+
+/* ---------- rendering modulo ---------- */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const idOf=p=>'k-'+p.replace(/\./g,'-');
+function inp(p,label,attrs=''){return `<div><label for="${idOf(p)}">${label}</label><input id="${idOf(p)}" data-k="${p}" value="${esc(get(p))}" autocomplete="off" spellcheck="false" ${attrs}></div>`}
+function sel(p,label,opts){const v=get(p);return `<div><label for="${idOf(p)}">${label}</label><select id="${idOf(p)}" data-k="${p}">${opts.map(([k,t])=>`<option value="${esc(k)}"${k===v?' selected':''}>${esc(t)}</option>`).join('')}</select></div>`}
+function idBlock(b){return `<div class="row">${inp(b+'.pIva','pIva',' inputmode="numeric" maxlength="11"')}${inp(b+'.dataEm','dataEmissione',' type="date"')}${inp(b+'.disp','dispositivo',' inputmode="numeric" maxlength="3"')}${inp(b+'.num','numDocumento',' maxlength="20"')}</div>`}
+function renderDocs(){
+  $('docs').innerHTML=S.docs.map((d,i)=>{
+    const b='docs.'+i;
+    return `<div class="doc">
+     <div class="dochead"><h3>Documento ${i+1} <span class="tag${d.op==='R'?' r':''}">${esc({I:'Inserimento',V:'Variazione',R:'Rimborso',C:'Cancellazione'}[d.op])}</span></h3>
+      <div class="bar"><button type="button" data-act="dup" data-i="${i}">Duplica</button><button type="button" class="del" data-act="del" data-i="${i}">Elimina</button></div></div>
+     ${idBlock(b)}
+     <div class="row">${sel(b+'.op','flagOperazione',[['I','I · inserimento'],['V','V · variazione'],['R','R · rimborso'],['C','C · cancellazione']])}${inp(b+'.dataPag','dataPagamento',' type="date"')}${sel(b+'.tipoDoc','tipoDocumento',[['F','F · fattura'],['D','D · scontrino']])}${sel(b+'.tracc','pagamentoTracciato',[['SI','SI · tracciato'],['NO','NO · contanti'],['','non indicato']])}</div>
+     <div class="row">${inp(b+'.cf','cfCittadino, in chiaro o cifrato')}${sel(b+'.opp','flagOpposizione',[['0','0 · nessuna opposizione'],['1','1 · il cittadino si oppone']])}<div><label for="${idOf(b+'.ant')}">Pagamento anticipato</label><select id="${idOf(b+'.ant')}" data-k="${b}.ant" data-bool="1"><option value="">No</option><option value="1"${d.ant?' selected':''}>Sì, flag 1</option></select></div></div>
+     ${d.op==='R'?`<p class="hint">idRimborso: il documento originale rimborsato</p>${idBlock(b+'.rimb')}`:''}
+     ${d.voci.map((v,j)=>{const vb=b+'.voci.'+j;return `<div class="voce">
+        ${sel(vb+'.tipo','tipoSpesa',Object.entries(TIPI).map(([k,t])=>[k,k+' · '+t]))}
+        ${sel(vb+'.flag','flagTipoSpesa',[['',' –'],['1','1 · PS'],['2','2 · intramoenia']])}
+        ${inp(vb+'.imp','importo €',' inputmode="decimal" placeholder="0.00"')}
+        ${sel(vb+'.mode','IVA',[['iva','aliquota'],['nat','natura']])}
+        ${v.mode==='iva'?inp(vb+'.iva','aliquotaIVA',' inputmode="decimal" placeholder="10.00"'):inp(vb+'.nat','naturaIVA',' placeholder="N4" maxlength="10"')}
+        <button type="button" class="del" data-act="delv" data-i="${i}" data-j="${j}" aria-label="Elimina voce ${j+1}"${d.voci.length<2?' disabled':''}>×</button></div>`}).join('')}
+     <div class="bar" style="margin-top:8px"><button type="button" data-act="addv" data-i="${i}">Aggiungi voce</button></div>
+    </div>`}).join('')||'<p class="hint">Nessun documento: aggiungine uno.</p>';
+}
+function renderTop(){
+  $('f-file').value=S.file;
+  for(const k of['cf','reg','asl','ssa'])$('prop-'+k).value=S.prop[k];
+  document.querySelectorAll('#seg-tipo button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tipo===S.tipo)));
+  $('strutt-fields').hidden=S.tipo!=='strutt';
+}
+
+/* ---------- validazione ---------- */
+const num=v=>parseFloat(String(v).replace(',','.'));
+function validate(){
+  const E=[],e=(p,m,w)=>E.push({p,m,w:!!w});
+  if(!/^[\x20-\x7E]{6,60}$/.test(S.file))e('file','Il nome del file deve avere da 6 a 60 caratteri latini di base');
+  else if(!/\.zip$/i.test(S.file))e('file','Il nome del file deve terminare in .zip (codice 101)');
+  const pc=S.prop.cf.trim();
+  if(!pc)e('prop.cf',S.tipo==='prof'?'cfProprietario è obbligatorio per un professionista':'cfProprietario manca: è facoltativo solo se l\'inviante è la Regione',S.tipo!=='prof');
+  else if(!isCipher(pc)&&!cfOk(pc))e('prop.cf','cfProprietario: il codice fiscale non supera il controllo formale (normale con le utenze di test del kit)',1);
+  if(S.tipo==='strutt'){
+    if(!/^[A-Z0-9]{3}$/.test(S.prop.reg))e('prop.reg','codiceRegione: 3 caratteri A-Z o 0-9');
+    if(!/^[A-Z0-9]{3}$/.test(S.prop.asl))e('prop.asl','codiceAsl: 3 caratteri A-Z o 0-9');
+    if(!/^[A-Z0-9]{5,6}$/.test(S.prop.ssa))e('prop.ssa','codiceSSA: 5 o 6 caratteri A-Z o 0-9');
+  }
+  if(!S.docs.length)e('file','Il file deve contenere almeno un documentoSpesa');
+  const seen=new Map();
+  const chkId=(b,o,lab)=>{
+    if(!/^\d{11}$/.test(o.pIva))e(b+'.pIva',lab+'pIva: servono esattamente 11 cifre');
+    else if(!pivaOk(o.pIva))e(b+'.pIva',lab+'pIva: la cifra di controllo non torna, verifica il numero',1);
+    if(!dateOk(o.dataEm))e(b+'.dataEm',lab+'dataEmissione mancante o non valida');
+    else if(o.dataEm<'2014-01-01')e(b+'.dataEm',lab+'dataEmissione non può precedere il 01/01/2014');
+    if(!/^\d{1,3}$/.test(o.disp)||+o.disp<1)e(b+'.disp',lab+'dispositivo: intero da 1 a 999');
+    if(!/^[A-Za-z0-9_./\\-]{1,20}$/.test(o.num))e(b+'.num',lab+'numDocumento: da 1 a 20 caratteri tra lettere, cifre e _ . / \\ -');
+  };
+  S.docs.forEach((d,i)=>{
+    const b='docs.'+i,L=`Doc ${i+1}: `;
+    chkId(b,d,L);
+    const key=[d.pIva,d.dataEm,d.disp,d.num,d.op].join('|');
+    if(seen.has(key))e(b+'.num',L+`stesso idSpesa e operazione del documento ${seen.get(key)+1}`);else seen.set(key,i);
+    if(!dateOk(d.dataPag))e(b+'.dataPag',L+'dataPagamento mancante o non valida');
+    else{
+      if(d.dataPag<'2015-01-01')e(b+'.dataPag',L+'dataPagamento non può precedere il 01/01/2015');
+      if(dateOk(d.dataEm)){
+        if(d.op==='R'&&d.dataPag!==d.dataEm)e(b+'.dataPag',L+'per un rimborso dataPagamento deve coincidere con dataEmissione');
+        else if(d.dataPag<d.dataEm&&!d.ant)e(b+'.dataPag',L+'dataPagamento precede dataEmissione: serve il flag di pagamento anticipato');
+        if(d.ant&&d.dataPag>=d.dataEm)e(b+'.ant',L+'il flag di pagamento anticipato vale solo se il pagamento precede l\'emissione',1);
+      }
+    }
+    const c=d.cf.trim();
+    if(d.opp==='1'&&c)e(b+'.cf',L+'con flagOpposizione 1 il cfCittadino non va inviato');
+    if(d.opp!=='1'&&!c)e(b+'.cf',L+'cfCittadino mancante');
+    if(c&&!isCipher(c)&&!cfOk(c))e(b+'.cf',L+'cfCittadino: codice fiscale non valido (formato o carattere di controllo)');
+    const needTr=d.voci.some(v=>!NO_TRACC.includes(v.tipo));
+    if(!d.tracc&&needTr)e(b+'.tracc',L+'pagamentoTracciato è obbligatorio dal 2020 per tipi diversi da TK, FC, AD e FV',S.tipo==='strutt');
+    if(d.op==='R'){chkId(b+'.rimb',d.rimb,L+'idRimborso, ');if(d.rimb.dataEm&&d.dataEm&&d.rimb.dataEm>d.dataEm)e(b+'.rimb.dataEm',L+'il documento rimborsato è successivo al rimborso',1)}
+    if(!d.voci.length)e(b+'.num',L+'serve almeno una voceSpesa');
+    d.voci.forEach((v,j)=>{
+      const vb=b+'.voci.'+j,V=L+`voce ${j+1}: `;
+      if(!/^\d{1,5}\.\d{2}$/.test(v.imp))e(vb+'.imp',V+'importo nel formato 12345.67 (punto e due decimali)');
+      else if(num(v.imp)<0.01)e(vb+'.imp',V+'importo minimo 0.01');
+      if(v.flag==='1'&&v.tipo!=='TK')e(vb+'.flag',V+'flagTipoSpesa 1 vale solo con TK (pronto soccorso)');
+      if(v.flag==='2'&&v.tipo!=='SR')e(vb+'.flag',V+'flagTipoSpesa 2 vale solo con SR (intramoenia)');
+      if(v.mode==='iva'){
+        if(v.iva===''){}
+        else if(!/^\d{1,3}\.\d{2}$/.test(v.iva)||num(v.iva)>100)e(vb+'.iva',V+'aliquotaIVA nel formato 22.00, al massimo 100.00');
+      }else{
+        const n=v.nat.trim().toUpperCase();
+        if(!n)e(vb+'.nat',V+'naturaIVA vuota');
+        else if(d.tipoDoc==='D'&&!/^N[1-6]$/.test(n))e(vb+'.nat',V+'per tipoDocumento D la natura va da N1 a N6');
+        else if(d.tipoDoc==='F'&&!/^N[1-7](\.\d{1,2})?$/.test(n))e(vb+'.nat',V+'per le fatture la natura va da N1 a N7, anche con sottocodice (es. N2.1)');
+        else if(n.length>4)e(vb+'.nat',V+'naturaIVA al massimo 4 caratteri');
+      }
+      if(v.mode==='iva'&&v.iva==='')e(vb+'.iva',V+'manca l\'IVA: indica aliquota o natura',1);
+    });
+  });
+  return E;
+}
+
+/* ---------- XML, SOAP, zip ---------- */
+const x=s=>esc(s);
+function idXml(o,pad){return `${pad}<pIva>${x(o.pIva)}</pIva>\n${pad}<dataEmissione>${x(o.dataEm)}</dataEmissione>\n${pad}<numDocumentoFiscale>\n${pad}\t<dispositivo>${x(+o.disp||o.disp)}</dispositivo>\n${pad}\t<numDocumento>${x(o.num)}</numDocumento>\n${pad}</numDocumentoFiscale>`}
+function buildXml(){
+  const p=S.prop,L=[];
+  L.push('<?xml version="1.0" encoding="UTF-8"?>','<precompilata xsi:noNamespaceSchemaLocation="730_precompilata.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">','\t<proprietario>');
+  if(S.tipo==='strutt'){L.push(`\t\t<codiceRegione>${x(p.reg)}</codiceRegione>`,`\t\t<codiceAsl>${x(p.asl)}</codiceAsl>`,`\t\t<codiceSSA>${x(p.ssa)}</codiceSSA>`)}
+  if(p.cf.trim())L.push(`\t\t<cfProprietario>${x(enc(p.cf))}</cfProprietario>`);
+  L.push('\t</proprietario>');
+  for(const d of S.docs){
+    L.push('\t<documentoSpesa>','\t\t<idSpesa>',idXml(d,'\t\t\t'),'\t\t</idSpesa>');
+    if(d.op==='R')L.push('\t\t<idRimborso>',idXml(d.rimb,'\t\t\t'),'\t\t</idRimborso>');
+    L.push(`\t\t<dataPagamento>${x(d.dataPag)}</dataPagamento>`);
+    if(d.ant)L.push('\t\t<flagPagamentoAnticipato>1</flagPagamentoAnticipato>');
+    L.push(`\t\t<flagOperazione>${x(d.op)}</flagOperazione>`);
+    if(d.cf.trim()&&d.opp!=='1')L.push(`\t\t<cfCittadino>${x(enc(d.cf))}</cfCittadino>`);
+    if(d.tracc)L.push(`\t\t<pagamentoTracciato>${x(d.tracc)}</pagamentoTracciato>`);
+    L.push(`\t\t<tipoDocumento>${x(d.tipoDoc)}</tipoDocumento>`,`\t\t<flagOpposizione>${x(d.opp)}</flagOpposizione>`);
+    for(const v of d.voci){
+      L.push('\t\t<voceSpesa>',`\t\t\t<tipoSpesa>${x(v.tipo)}</tipoSpesa>`);
+      if(v.flag)L.push(`\t\t\t<flagTipoSpesa>${x(v.flag)}</flagTipoSpesa>`);
+      L.push(`\t\t\t<importo>${x(v.imp)}</importo>`);
+      if(v.mode==='iva'&&v.iva)L.push(`\t\t\t<aliquotaIVA>${x(v.iva)}</aliquotaIVA>`);
+      if(v.mode==='nat'&&v.nat.trim())L.push(`\t\t\t<naturaIVA>${x(v.nat.trim().toUpperCase())}</naturaIVA>`);
+      L.push('\t\t</voceSpesa>');
+    }
+    L.push('\t</documentoSpesa>');
+  }
+  L.push('</precompilata>');
+  return L.join('\n');
+}
+let pinCache={k:'',v:''};
+function buildSoap(){
+  const pin=$('pin-input').value.trim();
+  if(pin&&pinCache.k!==pin)pinCache={k:pin,v:rsa(pin)};
+  const pc=pin?pinCache.v:'INSERISCI IL PINCODE PER CIFRARLO';
+  const p=S.prop,dp=[];
+  if(S.tipo==='strutt')dp.push(`            <codiceRegione>${x(p.reg)}</codiceRegione>`,`            <codiceAsl>${x(p.asl)}</codiceAsl>`,`            <codiceSSA>${x(p.ssa)}</codiceSSA>`);
+  // nella busta SOAP il cfProprietario va in chiaro, come nei progetti SoapUI del kit
+  if(p.cf.trim())dp.push(`            <cfProprietario>${x(isCipher(p.cf.trim())?'INSERISCI IL CF IN CHIARO':p.cf.trim().toUpperCase())}</cfProprietario>`);
+  return `POST /InvioTelematicoSS730pMtomWeb/InvioTelematicoSS730pMtomPort HTTP/1.1
+Host: invioSS730pTest.sanita.finanze.it
+Authorization: Basic (utente:password del Sistema TS)
+Content-Type: multipart/related; type="application/xop+xml"; start="<root>"; start-info="text/xml"; boundary="MIME_boundary"
+SOAPAction: ""
+
+--MIME_boundary
+Content-Type: application/xop+xml; charset=UTF-8; type="text/xml"
+Content-ID: <root>
+
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ejb="http://ejb.invioTelematicoSS730p.sanita.finanze.it/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <ejb:inviaFileMtom>
+         <nomeFileAllegato>${x(S.file)}</nomeFileAllegato>
+         <pincodeInvianteCifrato>${x(pc)}</pincodeInvianteCifrato>
+         <datiProprietario>
+${dp.join('\n')}
+         </datiProprietario>
+         <documento><xop:Include xmlns:xop="http://www.w3.org/2004/08/xop/include" href="cid:${x(S.file)}"/></documento>
+      </ejb:inviaFileMtom>
+   </soapenv:Body>
+</soapenv:Envelope>
+--MIME_boundary
+Content-Type: application/zip
+Content-Transfer-Encoding: binary
+Content-ID: <${x(S.file)}>
+
+(byte dello zip)
+--MIME_boundary--`;
+}
+const JAVA=`import java.io.FileInputStream;
+import java.security.cert.CertificateFactory;
+import java.security.cert.X509Certificate;
+import java.util.Base64;
+import javax.crypto.Cipher;
+
+public final class SanitelCF {
+    private final Cipher cipher;
+
+    public SanitelCF(String pathCer) throws Exception {
+        try (FileInputStream in = new FileInputStream(pathCer)) {
+            X509Certificate cert = (X509Certificate)
+                CertificateFactory.getInstance("X.509").generateCertificate(in);
+            cert.checkValidity(); // fallisce dopo il 23/01/2027 con il certificato attuale
+            cipher = Cipher.getInstance("RSA/ECB/PKCS1Padding");
+            cipher.init(Cipher.ENCRYPT_MODE, cert.getPublicKey());
+        }
+    }
+
+    /** Cifra CF o pincode: RSA PKCS#1 v1.5, poi Base64 (172 caratteri). */
+    public synchronized String cifra(String valore) throws Exception {
+        byte[] out = cipher.doFinal(valore.trim().toUpperCase().getBytes("UTF-8"));
+        return Base64.getEncoder().encodeToString(out);
+    }
+}`;
+// zip "stored" con CRC32
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){let c=0xFFFFFFFF;for(const v of b)c=CRC[(c^v)&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zip(name,data){
+  const nm=new TextEncoder().encode(name),crc=crc32(data),n=data.length,d=new Date();
+  const time=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1),date=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate();
+  const lh=new DataView(new ArrayBuffer(30)),ch=new DataView(new ArrayBuffer(46)),eo=new DataView(new ArrayBuffer(22));
+  [[0,0x04034b50,4],[4,20,2],[6,0x0800,2],[8,0,2],[10,time,2],[12,date,2],[14,crc,4],[18,n,4],[22,n,4],[26,nm.length,2],[28,0,2]].forEach(([o,v,s])=>s===4?lh.setUint32(o,v,true):lh.setUint16(o,v,true));
+  [[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0x0800,2],[10,0,2],[12,time,2],[14,date,2],[16,crc,4],[20,n,4],[24,n,4],[28,nm.length,2],[30,0,2],[32,0,2],[34,0,2],[36,0,2],[38,0,4],[42,0,4]].forEach(([o,v,s])=>s===4?ch.setUint32(o,v,true):ch.setUint16(o,v,true));
+  const cdOff=30+nm.length+n,cdLen=46+nm.length;
+  [[0,0x06054b50,4],[4,0,2],[6,0,2],[8,1,2],[10,1,2],[12,cdLen,4],[16,cdOff,4],[20,0,2]].forEach(([o,v,s])=>s===4?eo.setUint32(o,v,true):eo.setUint16(o,v,true));
+  return new Blob([lh,nm,data,ch,nm,eo]);
+}
+
+/* ---------- aggiornamento ---------- */
+let lastXml='';
+function update(){
+  const E=validate(),err=E.filter(i=>!i.w),warn=E.filter(i=>i.w);
+  document.querySelectorAll('[data-k]').forEach(el=>el.removeAttribute('aria-invalid'));
+  for(const i of err){const el=document.querySelector(`[data-k="${CSS.escape(i.p)}"]`);if(el)el.setAttribute('aria-invalid','true')}
+  $('stErr').textContent=err.length;$('stErr').className=err.length?'bad':'good';
+  $('stLabel').textContent=(err.length===1?'errore':'errori')+(warn.length?` e ${warn.length} ${warn.length===1?'avviso':'avvisi'}`:'')+(err.length?'':' · il file rispetta lo schema e le regole note');
+  $('issues').innerHTML=E.map(i=>`<li class="${i.w?'w':''}"><i>${i.w?'avviso':'errore'}</i><button type="button" data-go="${esc(i.p)}">${esc(i.m)}</button></li>`).join('');
+  // riepilogo
+  const by={};let tot=0,neg=0;
+  for(const d of S.docs)for(const v of d.voci){const a=num(v.imp)||0;if(d.op==='C')continue;const s=d.op==='R'?-a:a;by[v.tipo]=(by[v.tipo]||0)+s;tot+=s;if(d.op==='R')neg+=a}
+  const fmt=n=>'€ '+n.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2});
+  $('total').textContent=fmt(tot);
+  $('totNote').textContent=`Spesa netta di ${S.docs.length} ${S.docs.length===1?'documento':'documenti'}`+(neg?`, rimborsi esclusi per ${fmt(neg)}`:'')+'. Le cancellazioni non contano.';
+  const max=Math.max(...Object.values(by).map(Math.abs),1);
+  $('bars').innerHTML=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div title="${esc(TIPI[k])}"><b>${esc(k)}</b><span class="f" style="width:${Math.max(2,Math.abs(v)/max*100)}%"></span><em>${esc(fmt(v))}</em></div>`).join('');
+  render();
+  window.claude?.hot?.snapshot?.(()=>({S}));
+}
+function render(){
+  lastXml=buildXml();
+  $('out').textContent=tab==='xml'?lastXml:tab==='soap'?buildSoap():JAVA;
+  const bytes=new TextEncoder().encode(lastXml).length;
+  $('outNote').textContent=tab==='xml'?`${(bytes/1024).toFixed(1)} KB non compressi: lo zip non può superare 5 MB. Nello zip il file si chiamerà ${S.file.replace(/\.zip$/i,'')}.xml.`:tab==='soap'?'Richiesta MTOM d\'esempio verso l\'ambiente di test. In produzione l\'host è invioSS730p.sanita.finanze.it; Entratel usa il percorso /entrate/.':'Equivalente lato server della cifratura che la pagina fa nel browser.';
+}
+
+/* ---------- eventi ---------- */
+let typing=null;
+document.addEventListener('input',ev=>{
+  const el=ev.target,k=el.dataset?.k;if(!k)return;
+  if(!typing){push();typing=setTimeout(()=>typing=null,800)}else{clearTimeout(typing);typing=setTimeout(()=>typing=null,800)}
+  let v=el.dataset.bool?el.value==='1':el.value;
+  if(/prop\.(reg|asl|ssa)$/.test(k))v=v.toUpperCase();
+  set(k,v);
+  if(/\.(op|mode)$/.test(k)){renderDocs();const n=document.querySelector(`[data-k="${CSS.escape(k)}"]`);n?.focus()}
+  update();
+});
+$('pin-input').addEventListener('input',()=>{if(tab==='soap')render()});
+$('seg-tipo').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;push();S.tipo=b.dataset.tipo;renderTop();update()});
+$('addDoc').addEventListener('click',()=>{push();const last=S.docs[S.docs.length-1],d=blankDoc();if(last){d.pIva=last.pIva;d.tipoDoc=last.tipoDoc}S.docs.push(d);renderDocs();update();document.querySelectorAll('.doc')[S.docs.length-1]?.scrollIntoView({block:'start'})});
+$('docs').addEventListener('click',ev=>{
+  const b=ev.target.closest('button[data-act]');if(!b)return;const i=+b.dataset.i,j=+b.dataset.j;push();
+  if(b.dataset.act==='del')S.docs.splice(i,1);
+  if(b.dataset.act==='dup'){const c=JSON.parse(JSON.stringify(S.docs[i]));c.num='';S.docs.splice(i+1,0,c)}
+  if(b.dataset.act==='addv')S.docs[i].voci.push(blankVoce());
+  if(b.dataset.act==='delv')S.docs[i].voci.splice(j,1);
+  renderDocs();update();
+});
+$('reset').addEventListener('click',()=>{push();S={file:'spese_730.zip',tipo:S.tipo,prop:{cf:'',reg:'',asl:'',ssa:''},docs:[]};$('fe-report').innerHTML='';$('importText').value='';$('pin-input').value='';renderTop();renderDocs();update();toast('Tutto svuotato: con Annulla torni indietro')});
+$('undo').addEventListener('click',()=>{if(!hist.length)return;S=JSON.parse(hist.pop());$('undo').disabled=!hist.length;renderTop();renderDocs();update()});
+$('issues').addEventListener('click',ev=>{const b=ev.target.closest('button[data-go]');if(!b)return;const el=document.querySelector(`[data-k="${CSS.escape(b.dataset.go)}"]`);if(el){el.scrollIntoView({block:'center'});el.focus()}});
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;document.querySelectorAll('.tabs button').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));render()}));
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)}
+$('copyOut').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').textContent);toast('Copiato')}catch{toast('Copia non consentita qui: seleziona il testo a mano')}});
+
+// import
+function txt(n,s){return n?.getElementsByTagName(s)[0]?.textContent?.trim()??''}
+function readId(n){return {pIva:txt(n,'pIva'),dataEm:txt(n,'dataEmissione'),disp:txt(n,'dispositivo')||'1',num:txt(n,'numDocumento')}}
+function importXml(s){
+  const doc=new DOMParser().parseFromString(s,'application/xml');
+  if(doc.getElementsByTagName('parsererror').length||doc.documentElement.localName!=='precompilata'){toast('Non è un XML precompilata valido');return}
+  push();
+  const p=doc.getElementsByTagName('proprietario')[0];
+  const reg=txt(p,'codiceRegione');
+  S={file:S.file,tipo:reg?'strutt':'prof',prop:{cf:txt(p,'cfProprietario'),reg,asl:txt(p,'codiceAsl'),ssa:txt(p,'codiceSSA')},docs:[...doc.getElementsByTagName('documentoSpesa')].map(n=>{
+    const rid=n.getElementsByTagName('idRimborso')[0];
+    return {...readId(n.getElementsByTagName('idSpesa')[0]),dataPag:txt(n,'dataPagamento'),ant:txt(n,'flagPagamentoAnticipato')==='1',op:txt(n,'flagOperazione')||'I',cf:txt(n,'cfCittadino'),tracc:txt(n,'pagamentoTracciato'),tipoDoc:txt(n,'tipoDocumento')||'F',opp:txt(n,'flagOpposizione')||'0',rimb:rid?readId(rid):blankId(),
+      voci:[...n.getElementsByTagName('voceSpesa')].map(v=>{const iva=txt(v,'aliquotaIVA'),nat=txt(v,'naturaIVA');return {tipo:txt(v,'tipoSpesa'),flag:txt(v,'flagTipoSpesa'),imp:txt(v,'importo'),mode:nat?'nat':'iva',iva,nat}})};
+  })};
+  renderTop();renderDocs();update();toast(`Caricati ${S.docs.length} documenti`);
+}
+$('importBtn').addEventListener('click',()=>importXml($('importText').value));
+$('importFile').addEventListener('change',async ev=>{const f=ev.target.files[0];if(f)importXml(await f.text())});
+
+/* ---------- fatture elettroniche ---------- */
+$('fe-tipo').innerHTML=Object.entries(TIPI).map(([k,t])=>`<option value="${k}"${k==='SR'?' selected':''}>${k} · ${esc(t)}</option>`).join('');
+const u16=(b,o)=>b[o]|b[o+1]<<8, u32=(b,o)=>(b[o]|b[o+1]<<8|b[o+2]<<16|b[o+3]<<24)>>>0;
+async function inflate(u8){const s=new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return new Uint8Array(await new Response(s).arrayBuffer())}
+async function unzip(u8,prefix=''){
+  let e=-1;for(let i=u8.length-22;i>=Math.max(0,u8.length-65557);i--)if(u32(u8,i)===0x06054b50){e=i;break}
+  if(e<0)throw new Error('zip non leggibile');
+  const n=u16(u8,e+10),out=[];let p=u32(u8,e+16);
+  for(let k=0;k<n&&u32(u8,p)===0x02014b50;k++){
+    const flag=u16(u8,p+8),meth=u16(u8,p+10),csz=u32(u8,p+20),nl=u16(u8,p+28),xl=u16(u8,p+30),cl=u16(u8,p+32),lo=u32(u8,p+42);
+    const name=new TextDecoder().decode(u8.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+    if(name.endsWith('/'))continue;
+    const full=prefix+name;
+    if(flag&1){out.push({name:full,err:'zip protetto da password'});continue}
+    const ds=lo+30+u16(u8,lo+26)+u16(u8,lo+28),raw=u8.subarray(ds,ds+csz);
+    let data;try{data=meth===0?raw.slice():meth===8?await inflate(raw):null}catch{data=null}
+    if(!data){out.push({name:full,err:'compressione non supportata'});continue}
+    if(/\.zip$/i.test(name))out.push(...await unzip(data,full+' › '));else out.push({name:full,data});
+  }
+  return out;
+}
+// p7m: estrae il contenuto firmato (CAdES) cercando l'OCTET STRING con l'XML
+function ber(b,p){
+  const tag=b[p++];let len=b[p++],indef=false;
+  if(len===0x80){indef=true;len=-1}else if(len&0x80){const k=len&0x7f;len=0;for(let i=0;i<k;i++)len=len*256+b[p++]}
+  const node={tag,start:p,kids:[]};
+  if(tag&0x20){let q=p;const end=indef?b.length:p+len;
+    while(q<end){if(indef&&b[q]===0&&b[q+1]===0){q+=2;break}const c=ber(b,q);node.kids.push(c);q=c.end}
+    node.end=indef?q:p+len}
+  else node.end=p+len;
+  return node;
+}
+function octets(b,n){if(n.tag===0x04)return b.subarray(n.start,n.end);const parts=n.kids.map(k=>octets(b,k)),out=new Uint8Array(parts.reduce((s,x)=>s+x.length,0));let o=0;for(const x of parts){out.set(x,o);o+=x.length}return out}
+function findXml(b,n){
+  if(n.tag===0x04||n.tag===0x24){const d=octets(b,n),h=new TextDecoder('latin1').decode(d.subarray(0,4000));if(/FatturaElettronica/.test(h))return d}
+  for(const k of n.kids){const r=findXml(b,k);if(r)return r}
+  return null;
+}
+function unwrap(u8){
+  let head=new TextDecoder('latin1').decode(u8.subarray(0,200)).replace(/^﻿|^\xEF\xBB\xBF/,'').trim();
+  if(head.startsWith('<'))return u8;
+  if(/^[A-Za-z0-9+/=\r\n-]+$/.test(head)&&!head.startsWith('0')){ // p7m in base64
+    const s=new TextDecoder('latin1').decode(u8).replace(/-----[^-]+-----|\s/g,'');
+    try{const bin=atob(s);u8=Uint8Array.from(bin,c=>c.charCodeAt(0))}catch{}
+  }
+  try{const x=findXml(u8,ber(u8,0));if(x)return x}catch{}
+  return null;
+}
+function decodeXml(u8){
+  const h=new TextDecoder('latin1').decode(u8.subarray(0,200)),m=h.match(/encoding=["']([\w-]+)/i);
+  let enc=(m?.[1]||'utf-8').toLowerCase();try{return new TextDecoder(enc).decode(u8)}catch{return new TextDecoder().decode(u8)}
+}
+const q=(el,...path)=>{for(const n of path){el=el?.getElementsByTagNameNS('*',n)[0];if(!el)return null}return el};
+const tq=(el,...path)=>q(el,...path)?.textContent.trim()??'';
+const amt=s=>{const v=parseFloat(s);return isNaN(v)?0:v};
+const cleanNum=s=>s.replace(/\s+/g,'').replace(/[^A-Za-z0-9_./\\-]/g,'-');
+const mask=cf=>cf?cf.slice(0,6)+'•••••'+cf.slice(-1):'–';
+
+function fattureToDocs(xml,file,opt){
+  const doc=new DOMParser().parseFromString(xml,'application/xml'),res=[];
+  if(doc.getElementsByTagName('parsererror').length||doc.documentElement.localName!=='FatturaElettronica')return [{file,ko:'non è una FatturaPA leggibile'}];
+  const H=q(doc,'FatturaElettronicaHeader'),ced=q(H,'CedentePrestatore','DatiAnagrafici'),ces=q(H,'CessionarioCommittente','DatiAnagrafici');
+  const paese=tq(ced,'IdFiscaleIVA','IdPaese'),piva=tq(ced,'IdFiscaleIVA','IdCodice'),cfCed=tq(ced,'CodiceFiscale').toUpperCase();
+  const cf=tq(ces,'CodiceFiscale').toUpperCase();
+  for(const B of doc.getElementsByTagNameNS('*','FatturaElettronicaBody')){
+    const g=q(B,'DatiGeneraliDocumento'),tipo=tq(g,'TipoDocumento'),data=tq(g,'Data').slice(0,10),numero=tq(g,'Numero');
+    const r={file,numero,data,cf:mask(cf),tot:0,notes:[],cedente:cfCed||piva};
+    if(paese&&paese!=='IT'||!/^\d{11}$/.test(piva)){r.ko='cedente senza partita IVA italiana';res.push(r);continue}
+    if(!cf){r.ko='il cliente non ha codice fiscale: non va al Sistema TS';res.push(r);continue}
+    if(/^\d{11}$/.test(cf)){r.ko='il cliente è un soggetto con partita IVA, non una persona fisica';res.push(r);continue}
+    if(!['TD01','TD04','TD06','TD24','TD25'].includes(tipo))r.notes.push(`tipo documento ${tipo} trattato come fattura`);
+    const num=cleanNum(numero);if(num!==numero)r.notes.push('numero ripulito dai caratteri non ammessi');
+    const voci=[];let escluso=0,somma=0;
+    for(const R of B.getElementsByTagNameNS('*','DatiRiepilogo')){
+      const ali=amt(tq(R,'AliquotaIVA')),nat=tq(R,'Natura'),v=Math.abs(amt(tq(R,'ImponibileImporto'))+amt(tq(R,'Imposta')));
+      if(v<0.005)continue;
+      somma+=v;
+      // N1 = escluso art. 15: è il bollo riaddebitato al paziente, gestito qui sotto come bollo
+      if(ali===0&&/^N1/.test(nat)){escluso+=v;continue}
+      voci.push({tipo:opt.tipo,flag:'',imp:v.toFixed(2),mode:ali>0?'iva':'nat',iva:ali>0?ali.toFixed(2):'',nat:ali>0?'':nat});
+    }
+    // bollo pagato dal paziente: la riga N1 del riepilogo; se manca, il DatiBollo solo se il totale lo comprende
+    let bollo=escluso;
+    if(!bollo){const ib=amt(tq(g,'DatiBollo','ImportoBollo')),tot=amt(tq(g,'ImportoTotaleDocumento'));if(ib>0&&Math.abs(tot-somma-ib)<0.005)bollo=ib}
+    if(bollo>0&&opt.bollo!=='skip'){
+      if(opt.bollo==='AA'||!voci.length)voci.push({tipo:opt.bollo==='AA'?'AA':opt.tipo,flag:'',imp:bollo.toFixed(2),mode:'nat',iva:'',nat:'N1'});
+      else voci[0].imp=(amt(voci[0].imp)+bollo).toFixed(2);
+    }
+    if(!voci.length){r.ko='nessun importo nei riepiloghi IVA';res.push(r);continue}
+    const mp=tq(B,'DatiPagamento','DettaglioPagamento','ModalitaPagamento');
+    const tracc=mp==='MP01'?'NO':mp?'SI':'';
+    if(!mp)r.notes.push('modalità di pagamento assente: indica tu se tracciato');
+    const d={pIva:piva,dataEm:data,disp:'1',num,dataPag:data,ant:false,op:'I',cf,tracc,tipoDoc:'F',opp:'0',rimb:blankId(),voci};
+    if(tipo==='TD04'){
+      d.op='R';const fc=q(B,'DatiFattureCollegate');
+      if(fc)d.rimb={pIva:piva,dataEm:tq(fc,'Data').slice(0,10),disp:'1',num:cleanNum(tq(fc,'IdDocumento'))};
+      else r.notes.push('nota di credito senza fattura collegata: completa idRimborso');
+    }
+    r.tot=voci.reduce((s,v)=>s+amt(v.imp),0)*(d.op==='R'?-1:1);r.doc=d;res.push(r);
+  }
+  return res;
+}
+async function importFatture(files){
+  if(!('DecompressionStream' in window)){toast('Browser troppo vecchio per leggere gli zip: aggiorna Chrome, Edge o Firefox');return}
+  $('fe-report').innerHTML='<p class="hint">Lettura in corso…</p>';
+  const opt={tipo:$('fe-tipo').value,bollo:$('fe-bollo').value},entries=[];
+  for(const f of files){
+    const u8=new Uint8Array(await f.arrayBuffer());
+    if(/\.zip$/i.test(f.name)||u32(u8,0)===0x04034b50){try{entries.push(...await unzip(u8,f.name+' › '))}catch(e){entries.push({name:f.name,err:e.message})}}
+    else entries.push({name:f.name,data:u8});
+  }
+  const rows=[];
+  for(const e of entries){
+    if(e.err){rows.push({file:e.name,ko:e.err});continue}
+    if(!/\.(xml|p7m)$/i.test(e.name)){continue}
+    const x=unwrap(e.data);
+    if(!x){rows.push({file:e.name,ko:'firma p7m non leggibile'});continue}
+    rows.push(...fattureToDocs(decodeXml(x),e.name,opt));
+  }
+  const ok=rows.filter(r=>r.doc);
+  push();
+  if($('fe-mode').value==='replace')S.docs=[];
+  const keys=new Set(S.docs.map(d=>[d.pIva,d.dataEm,d.num,d.op].join('|')));
+  let added=0;
+  for(const r of ok){const k=[r.doc.pIva,r.doc.dataEm,r.doc.num,r.doc.op].join('|');if(keys.has(k)){r.ko='già presente';delete r.doc;continue}keys.add(k);S.docs.push(r.doc);added++}
+  const ced=[...new Set(rows.filter(r=>r.doc).map(r=>r.cedente))];
+  if(ced.length&&(!S.prop.cf.trim()||$('fe-mode').value==='replace')){S.prop.cf=ced[0]}
+  const tot=rows.filter(r=>r.doc).reduce((s,r)=>s+r.tot,0),scart=rows.filter(r=>r.ko);
+  const fmt=n=>'€ '+n.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2});
+  $('fe-report').innerHTML=`<div class="rep"><div class="sum"><span><b>${added}</b> importate</span><span><b class="${scart.length?'ko':''}">${scart.length}</b> scartate</span><span><b>${esc(fmt(tot))}</b> netti</span></div>
+   ${ced.length>1?`<p class="hint ko">Le fatture hanno ${ced.length} cedenti diversi: serve un invio separato per ogni proprietario. Ho usato il primo come cfProprietario.</p>`:''}
+   <div class="scroll"><table class="stack"><thead><tr><th>File</th><th>Fattura</th><th>Paziente</th><th>Importo</th><th>Esito</th></tr></thead><tbody>
+   ${rows.map(r=>`<tr><td>${esc(r.file.split(' › ').pop())}</td><td>${esc(r.numero||'')} ${esc(r.data||'')}</td><td>${esc(r.cf||'')}</td><td>${r.doc?esc(fmt(r.tot)):''}</td><td class="${r.ko?'ko':''}">${esc(r.ko||(r.notes.length?r.notes.join('; '):'ok'))}</td></tr>`).join('')}
+   </tbody></table></div><p class="hint">Controlla tipoSpesa, flagOpposizione e data di pagamento: le fatture non le contengono. Gli errori residui sono nel pannello a destra.</p></div>`;
+  renderTop();renderDocs();update();
+  toast(`${added} fatture importate`);
+}
+$('fe-file').addEventListener('change',ev=>{if(ev.target.files.length)importFatture([...ev.target.files]);ev.target.value=''});
+{const dz=$('fe-drop');
+ dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over')});
+ dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
+ dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');if(e.dataTransfer.files.length)importFatture([...e.dataTransfer.files])});}
+
+// certificato
+{const ms=CERT_END-new Date(new Date().toDateString()),days=Math.ceil(ms/864e5);
+ $('certDays').textContent=days>0?`${days} giorni`:'scaduto';
+ if(days<=0)$('certMsg').textContent='Gli invii con questa chiave verranno rifiutati: scarica il kit aggiornato.';}
+
+// download
+let dl=null;
+const showDl=()=>{$('dlZip').hidden=false;$('dlXml').hidden=false};
+if(window.claude?.use)window.claude.use('downloads').then(d=>{dl=d;if(d)showDl()}).catch(()=>{});
+else showDl(); // fuori da Claude: download diretto dal browser
+async function save(filename,data){
+  if(validate().some(i=>!i.w)&&!confirmBox())return;
+  if(!dl){
+    const blob=data instanceof Blob?data:new Blob([data],{type:'application/xml'}),a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download=filename;document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Salvato');return;
+  }
+  try{await dl.save({filename,data});toast('Salvato')}catch(e){toast(e?.code==='declined'?'Download annullato':'Download non riuscito')}
+}
+function confirmBox(){toast('Ci sono errori: correggili prima di scaricare');return false}
+$('dlZip').addEventListener('click',()=>{const xml=new TextEncoder().encode(buildXml());save(S.file,zip(S.file.replace(/\.zip$/i,'')+'.xml',xml))});
+$('dlXml').addEventListener('click',()=>save(S.file.replace(/\.zip$/i,'')+'.xml',buildXml()));
+
+/* ---------- invio diretto tramite il programma locale ---------- */
+const TOK=new URLSearchParams(location.search).get('t');
+let busy=false;
+async function api(path,auth,body){
+  const h={'X-TS-Token':TOK};
+  if(auth)h['X-TS-Auth']=btoa(unescape(encodeURIComponent(JSON.stringify(auth))));
+  let r;try{r=await fetch(path,{method:'POST',headers:h,body:body??''})}catch(e){throw new Error('Il programma locale non risponde: è ancora aperta la finestra nera?')}
+  const j=await r.json().catch(()=>({errore:'Risposta non valida dal programma locale'}));
+  if(!r.ok||j.errore)throw new Error(j.errore||('HTTP '+r.status));
+  return j;
+}
+const slog=(html,cls)=>{const p=document.createElement('p');p.innerHTML=html;if(cls)p.className=cls;$('s-log').append(p);p.scrollIntoView({block:'nearest'});return p};
+function updSend(){
+  if($('sendOn').hidden)return;
+  const pc=S.prop.cf.trim();
+  if(!$('s-cf').value&&pc&&!isCipher(pc))$('s-cf').value=pc.toUpperCase();
+  const prod=$('s-amb').value==='Produzione',n=S.docs.length;
+  $('s-oklabel').textContent=`Confermo l'invio ${prod?'REALE':'di prova'} di ${n} document${n===1?'o':'i'} per ${$('total').textContent} (file ${S.file})`;
+}
+function auth(){
+  const u=$('s-cf').value.replace(/\s/g,'').toUpperCase(),pc=S.prop.cf.trim();
+  const a={ambiente:$('s-amb').value,utente:u,password:$('s-pw').value,pin:$('s-pin').value,cf:pc&&!isCipher(pc)?pc.toUpperCase():u};
+  if(S.tipo==='strutt')Object.assign(a,{reg:S.prop.reg,asl:S.prop.asl,ssa:S.prop.ssa});
+  return a;
+}
+function credOk(a){
+  if(!/^[A-Z0-9]{16}$|^\d{11}$/.test(a.utente)){toast('Scrivi il codice fiscale (16 caratteri)');$('s-cf').focus();return false}
+  if(!a.password){toast('Scrivi la password');$('s-pw').focus();return false}
+  if(!a.pin){toast('Scrivi il pincode');$('s-pin').focus();return false}
+  return true;
+}
+const b64url=(b64,type)=>URL.createObjectURL(new Blob([Uint8Array.from(atob(b64),c=>c.charCodeAt(0))],{type}));
+async function esito(a,prot,tentativi){
+  for(let t=0;t<tentativi;t++){
+    if(t){const p=slog('Elaborazione non ancora conclusa: riprovo tra 20 secondi…');await new Promise(r=>setTimeout(r,20000));p.remove()}
+    const e=await api('/api/esito?protocollo='+encodeURIComponent(prot),a);
+    if(!e.pronto){if(e.messaggio&&t===tentativi-1)slog('Esito non ancora disponibile: '+esc(e.messaggio));continue}
+    const n=e.n,ok=n.nErrori===0;
+    slog(`Stato ${esc(e.stato)}: ${esc(e.descrizione)}<br>Inviati <b>${n.nInviati}</b> · accolti <b>${n.nAccolti}</b> · con avvisi ${n.nWarnings} · scartati <b>${n.nErrori}</b>`,ok?'ok':'ko');
+    if(e.ricevutaB64)slog(`<a href="${b64url(e.ricevutaB64,'application/pdf')}" target="_blank" rel="noopener">Apri la ricevuta PDF</a> · salvata in ${esc(e.ricevuta)}`);
+    if(e.erroriB64)slog(`<a href="${b64url(e.erroriB64,'text/csv')}" download="errori_${esc(prot)}.csv">Scarica il dettaglio degli errori (CSV)</a> · salvato in ${esc(e.errori)}`,'ko');
+    return true;
+  }
+  slog(`Riprova più tardi con «Controlla l'esito», protocollo ${esc(prot)}.`);return false;
+}
+$('s-go').addEventListener('click',async()=>{
+  if(busy)return;
+  const errs=validate().filter(i=>!i.w);
+  if(errs.length){toast(`Ci sono ${errs.length} errori: correggili prima di inviare`);return}
+  if(!S.docs.length){toast('Nessun documento da inviare');return}
+  const a=auth();if(!credOk(a))return;
+  if(!$('s-ok').checked){toast('Spunta la conferma prima di inviare');$('s-ok').focus();return}
+  busy=true;$('s-go').disabled=true;$('s-log').innerHTML='';
+  try{
+    const bytes=zip(S.file.replace(/\.zip$/i,'')+'.xml',new TextEncoder().encode(buildXml()));
+    slog(`Invio di ${esc(S.file)} (${S.docs.length} documenti) in ${a.ambiente}…`);
+    const r=await api('/api/invia?nome='+encodeURIComponent(S.file),a,new Blob([bytes],{type:'application/zip'}));
+    if(r.codice!=='000'){slog(`Invio non accolto: ${esc(r.codice)} · ${esc(r.descrizione)}`,'ko');return}
+    $('s-prot').value=r.protocollo;
+    slog(`Invio accolto · protocollo <b>${esc(r.protocollo)}</b>. Attendo 20 secondi l'elaborazione…`,'ok');
+    $('s-ok').checked=false;
+    await new Promise(res=>setTimeout(res,20000));
+    await esito(a,r.protocollo,6);
+  }catch(e){slog(esc(e.message),'ko')}
+  finally{busy=false;$('s-go').disabled=false}
+});
+$('s-chk').addEventListener('click',async()=>{
+  if(busy)return;
+  const prot=$('s-prot').value.trim(),a=auth();
+  if(!/^\d{6,30}$/.test(prot)){toast('Scrivi il numero di protocollo');$('s-prot').focus();return}
+  if(!credOk(a))return;
+  busy=true;$('s-chk').disabled=true;$('s-log').innerHTML='';
+  try{slog(`Controllo il protocollo ${esc(prot)}…`);await esito(a,prot,1)}catch(e){slog(esc(e.message),'ko')}
+  finally{busy=false;$('s-chk').disabled=false}
+});
+document.addEventListener('input',updSend);document.addEventListener('change',updSend);document.addEventListener('click',()=>setTimeout(updSend));
+if(TOK&&location.hostname==='127.0.0.1')api('/api/ping').then(()=>{
+  $('sendOn').hidden=false;$('sendOff').hidden=true;$('pin-input').parentElement.hidden=true;updSend();
+}).catch(()=>{});
+
+function start(d){if(d?.S)S=d.S;renderTop();renderDocs();update()}
+const h=window.claude?.hot;h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>
