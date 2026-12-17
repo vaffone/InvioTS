@@ -87,7 +87,7 @@ InvioTS è distribuito **gratuitamente e «così com'è»**, senza garanzie di a
 - problemi con i pazienti o con la dichiarazione dei redditi;
 - perdite economiche.
 
-Il programma non sostituisce la consulenza di un commercialista o di un professionista abilitato. Non è un prodotto o servizio del Ministero dell'Economia e delle Finanze, di Sogei, del Sistema Tessera Sanitaria o dell'Agenzia delle Entrate, e non è approvato da loro.
+Il programma non sostituisce la consulenza di un commercialista, di un consulente del lavoro o di un altro professionista abilitato. Non è un prodotto o servizio del Ministero dell'Economia e delle Finanze, di Sogei, del Sistema Tessera Sanitaria o dell'Agenzia delle Entrate, e non è approvato da loro.
 
 Usando il programma accetti queste condizioni. Se non le accetti, non usarlo.
 

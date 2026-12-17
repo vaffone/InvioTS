@@ -15,7 +15,8 @@ L'autore NON risponde di alcun danno diretto o indiretto. Per esempio:
 - sanzioni o contestazioni dell'Agenzia delle Entrate o di altri enti;
 - perdite economiche.
 Non e' un servizio del MEF, di Sogei, del Sistema TS o dell'Agenzia delle Entrate,
-e non sostituisce il commercialista. Usando il programma accetti queste condizioni.
+e non sostituisce il commercialista o il consulente del lavoro.
+Usando il programma accetti queste condizioni.
 
 Cosa serve
 - Windows 10 o 11 (PowerShell e' gia' incluso).
