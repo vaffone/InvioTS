@@ -25,6 +25,12 @@ Tutto resta sul tuo computer:
 - le fatture non vengono caricate da nessuna parte, tranne l'invio finale al Sistema TS;
 - password e pincode non vengono mai salvati.
 
+## Provalo online
+
+**https://vaffone.github.io/InvioTS/**
+
+La versione online serve a importare le fatture, controllare gli errori e scaricare lo zip. I dati restano nel tuo browser e non vengono caricati da nessuna parte. Per **inviare** direttamente dalla pagina serve invece il programma per Windows: vedi sotto.
+
 ## Come si usa
 
 1. Scarica lo zip dell'ultima versione dalla pagina [Releases](../../releases) e scompattalo in una cartella.
