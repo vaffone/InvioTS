@@ -1,6 +1,22 @@
 ﻿InvioTS - Invio Tessera Sanitaria: spese sanitarie al Sistema TS per il 730 precompilato
 ==================================================================================
 
+ATTENZIONE - ESCLUSIONE DI RESPONSABILITA'
+----------------------------------------
+Questo programma e' gratuito, NON UFFICIALE e fornito "cosi' com'e'", senza alcuna garanzia.
+CHI LO USA LO FA A PROPRIO ESCLUSIVO RISCHIO. L'utente e' l'unico responsabile:
+- dei dati inviati al Sistema Tessera Sanitaria;
+- delle scadenze e degli obblighi di legge (opposizione del paziente, privacy);
+- di controllare l'esito di ogni invio e di conservare le ricevute.
+L'autore NON risponde di alcun danno diretto o indiretto. Per esempio:
+- dati errati, incompleti o duplicati;
+- documenti scartati;
+- invii mancati o in ritardo;
+- sanzioni o contestazioni dell'Agenzia delle Entrate o di altri enti;
+- perdite economiche.
+Non e' un servizio del MEF, di Sogei, del Sistema TS o dell'Agenzia delle Entrate,
+e non sostituisce il commercialista. Usando il programma accetti queste condizioni.
+
 Cosa serve
 - Windows 10 o 11 (PowerShell e' gia' incluso).
 - Le credenziali del Sistema TS di chi invia: utente (codice fiscale), password e pincode.

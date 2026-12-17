@@ -4,7 +4,7 @@
 
 Programma per Windows che prepara e invia al **Sistema Tessera Sanitaria** le spese sanitarie per il **730 precompilato**, partendo dalle fatture elettroniche.
 
-> ⚠️ **Strumento indipendente e non ufficiale.** Non è un servizio del Ministero dell'Economia e delle Finanze, di Sogei o del Sistema TS. Si usa sotto la propria responsabilità: controlla sempre il riepilogo prima dell'invio e conserva le ricevute.
+> ⚠️ **Strumento indipendente e non ufficiale, usato a tuo rischio.** Non è un servizio del Ministero dell'Economia e delle Finanze, di Sogei o del Sistema TS. L'autore non risponde di errori, scarti, sanzioni o danni. Leggi l'[esclusione di responsabilità](#esclusione-di-responsabilità).
 
 ## Cosa fa
 
@@ -69,6 +69,28 @@ Crea `InvioTS.exe` con l'icona `icona-ts.ico`.
 
 Il Sistema TS offre un ambiente di prova, con utenze pubbliche fornite nel kit di sviluppo scaricabile da sistemats.it. Per usarlo, nella pagina scegli **Ambiente: Test**, oppure da riga di comando usa `-Ambiente Test`.
 
+## Esclusione di responsabilità
+
+InvioTS è distribuito **gratuitamente e «così com'è»**, senza garanzie di alcun tipo, né esplicite né implicite. Non c'è alcuna garanzia di correttezza, completezza, funzionamento o adeguatezza a uno scopo particolare.
+
+**Chi usa il programma lo fa a proprio esclusivo rischio.** L'utente è l'unico responsabile di:
+- la correttezza e completezza dei dati inviati al Sistema Tessera Sanitaria;
+- il rispetto delle scadenze e degli obblighi di legge, comprese l'opposizione del paziente e la normativa sulla privacy;
+- la custodia delle proprie credenziali;
+- il controllo dell'esito di ogni invio e la conservazione delle ricevute.
+
+**L'autore e chi ha contribuito al programma non sono responsabili** di alcun danno, diretto o indiretto, derivante dall'uso o dal mancato funzionamento del programma. Tra questi, a titolo di esempio:
+- dati errati, incompleti o duplicati;
+- documenti scartati;
+- invii mancati o in ritardo;
+- sanzioni, contestazioni o richieste dell'Agenzia delle Entrate o di altri enti;
+- problemi con i pazienti o con la dichiarazione dei redditi;
+- perdite economiche.
+
+Il programma non sostituisce la consulenza di un commercialista o di un professionista abilitato. Non è un prodotto o servizio del Ministero dell'Economia e delle Finanze, di Sogei, del Sistema Tessera Sanitaria o dell'Agenzia delle Entrate, e non è approvato da loro.
+
+Usando il programma accetti queste condizioni. Se non le accetti, non usarlo.
+
 ## Licenza
 
-[MIT](LICENSE)
+[MIT](LICENSE): anche la licenza esclude ogni garanzia e responsabilità.

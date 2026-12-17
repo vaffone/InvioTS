@@ -115,7 +115,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
   <p>Dalle fatture elettroniche allo zip pronto per il Sistema TS: codici fiscali cifrati con SanitelCF, controlli sullo schema <code>730_precompilata.xsd</code> e sulle regole note. Tutto resta nel tuo browser.</p>
   <ol class="steps"><li><b>1</b>Importa le fatture</li><li><b>2</b>Correggi fino a 0 errori</li><li><b>3</b>Scarica lo zip e invialo</li></ol>
   <div class="startbar"><button type="button" class="reset" id="reset">↺ Ricomincia da zero</button><span>Svuota documenti, proprietario e importazioni prima di un nuovo invio. Con «Annulla» torni indietro.</span></div>
-  <p class="unoff">Strumento indipendente e non ufficiale: non è un servizio del Ministero dell'Economia né del Sistema TS.</p>
+  <p class="unoff">Strumento gratuito, indipendente e <b>non ufficiale</b>: non è un servizio del Ministero dell'Economia, di Sogei né del Sistema TS. Fornito «così com'è», senza garanzie: <b>lo usi a tuo rischio</b> e sei l'unico responsabile dei dati inviati. L'autore non risponde di errori, scarti, sanzioni o danni.</p>
  </div>
  <div class="cert" id="cert">Certificato SanitelCF in uso: scade il 23/01/2027<b id="certDays">–</b><span id="certMsg">Controlla su sistemats.it se c'è un kit nuovo.</span></div>
 </div></header>
@@ -190,6 +190,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
      <div><label for="s-pin">Pincode</label><input id="s-pin" type="password" autocomplete="off"></div>
     </div>
     <label class="chk"><input type="checkbox" id="s-ok"><span id="s-oklabel">Confermo l'invio</span></label>
+    <p class="hint" style="margin-top:-4px">Inviando confermi di aver controllato i dati e accetti che il programma è fornito senza garanzie, a tuo rischio.</p>
     <div class="bar"><button type="button" class="solid big" id="s-go">Invia al Sistema TS</button></div>
     <p class="hint">Password e pincode non vengono salvati: servono solo per questo invio. La ricevuta viene salvata anche nella cartella <code>ricevute</code>.</p>
     <div id="s-log" class="slog" aria-live="polite"></div>
