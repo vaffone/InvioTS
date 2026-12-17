@@ -1,0 +1,52 @@
+﻿InvioTS - Invio Tessera Sanitaria: spese sanitarie al Sistema TS per il 730 precompilato
+==================================================================================
+
+Cosa serve
+- Windows 10 o 11 (PowerShell e' gia' incluso).
+- Le credenziali del Sistema TS di chi invia: utente (codice fiscale), password e pincode.
+- Le fatture elettroniche (XML o P7M, anche in uno zip).
+
+Contenuto della cartella
+- InvioTS.exe ................. (nello zip delle Releases, oppure si crea con build.bat)
+                                 doppio clic: apre la pagina nel browser e permette di INVIARE DIRETTAMENTE da li'
+                                     (codice fiscale, password e pincode nel riquadro "Invia al Sistema TS").
+                                     Si apre anche una finestra nera ridotta a icona: non chiuderla finche' usi la pagina.
+- Crea icona sul Desktop.bat ... doppio clic una volta: mette sul Desktop l'icona di InvioTS.
+- server-730.ps1 ............... il programma locale avviato da InvioTS.exe.
+- Invio Tessera Sanitaria.html  si apre con il browser: importa le fatture, controlla gli errori, crea lo zip da inviare.
+- Invia al Sistema TS.bat ...... doppio clic: scegli lo zip creato da Invio Tessera Sanitaria e lo invia.
+- Controlla esito invio.bat .... doppio clic: con il numero di protocollo scarica esito, errori e ricevuta.
+- invio-730.ps1 ................ il programma usato dai due .bat (non serve aprirlo).
+- SanitelCF.cer ................ certificato pubblico del Sistema TS per cifrare i dati. SCADE IL 23/01/2027:
+                                 dopo quella data va sostituito con quello del kit aggiornato su sistemats.it
+                                 (e va aggiornato anche Invio Tessera Sanitaria).
+
+Come si fa
+1. Doppio clic su InvioTS.exe (o sull'icona InvioTS del Desktop): si apre la pagina nel browser.
+   La prima volta Windows puo' mostrare "Windows ha protetto il PC": e' perche' il programma non e' firmato.
+   Clicca "Ulteriori informazioni" e poi "Esegui comunque".
+   (Aprendo direttamente "Invio Tessera Sanitaria.html" si puo' solo preparare e scaricare lo zip.)
+2. Premi "Ricomincia da zero".
+3. Scrivi il TUO codice fiscale in cfProprietario (professionista) oppure i dati della struttura.
+4. Trascina lo zip delle fatture nel riquadro "Importa dalle fatture elettroniche".
+5. Correggi gli errori indicati a destra fino a 0 errori. Controlla in particolare:
+   - pagamento tracciato: NO per chi ha pagato in contanti;
+   - opposizione: 1 per i pazienti che si sono opposti all'invio;
+   - tipo di spesa giusto per la tua attivita'.
+6. Nel riquadro "Invia al Sistema TS" scrivi codice fiscale, password e pincode, spunta la conferma e premi "Invia al Sistema TS".
+   L'esito e la ricevuta compaiono nella pagina; la ricevuta viene salvata nella cartella "ricevute".
+   In alternativa: premi "Scarica .zip" e usa il passaggio 7.
+7. (Alternativa) Doppio clic su "Invia al Sistema TS.bat", scegli lo zip appena scaricato e controlla il riepilogo
+   (numero di documenti e importi). Poi, nella finestra nera:
+   codice fiscale, utente, password, pincode, e SI per confermare.
+8. Conserva la ricevuta PDF che viene salvata accanto allo zip.
+
+Attenzione
+- L'invio in produzione e' reale: un errore si corregge solo con un nuovo invio di variazioni (V)
+  o cancellazioni (C) degli stessi documenti. Non reinviare le stesse fatture come inserimento.
+- Password e pincode non vengono salvati da nessuna parte.
+- Prima del primo invio vero si puo' fare una prova nell'ambiente di test, da PowerShell nella cartella:
+  powershell -ExecutionPolicy Bypass -File .\invio-730.ps1 -Zip .\FILE.zip -UtenzeTest .\utenze-test\UtenzeTestMedico.txt
+  (in test il cfProprietario deve essere il codice "User" del file UtenzeTest della propria categoria).
+- Strumento indipendente e non ufficiale, non collegato al Ministero dell'Economia ne' al Sistema TS.
+- Il programma e' fornito cosi' com'e': controlla sempre il riepilogo e la ricevuta.

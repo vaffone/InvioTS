@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c2185b"/>
+      <stop offset="1" stop-color="#0d7680"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ffe3dc"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#1a1817" flood-opacity=".35"/>
+    </filter>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
+  <!-- tessera -->
+  <g filter="url(#sh)" transform="rotate(-8 128 132)">
+    <rect x="34" y="70" width="176" height="114" rx="16" fill="url(#card)"/>
+    <rect x="34" y="70" width="176" height="26" rx="16" fill="#0d7680"/>
+    <rect x="34" y="84" width="176" height="12" fill="#0d7680"/>
+    <!-- croce -->
+    <path d="M78 110h20v20h20v20h-20v20H78v-20H58v-20h20z" fill="#c2185b"/>
+    <rect x="132" y="118" width="58" height="10" rx="5" fill="#e3b9ae"/>
+    <rect x="132" y="138" width="44" height="10" rx="5" fill="#e3b9ae"/>
+    <rect x="132" y="158" width="52" height="10" rx="5" fill="#e3b9ae"/>
+  </g>
+  <!-- invio -->
+  <circle cx="190" cy="190" r="44" fill="#ffffff" filter="url(#sh)"/>
+  <path d="M168 192l40-20-12 42-10-14-14 10 4-16z" fill="#0d7680"/>
+  <path d="M186 200l22-28" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+</svg>

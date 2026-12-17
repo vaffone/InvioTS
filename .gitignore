@@ -1,0 +1,9 @@
+# dati personali e file generati: non vanno mai nel repository
+ricevute/
+*.zip
+*.csv
+*.pdf
+*.p7m
+*.xml
+*.exe
+utenze-test/
